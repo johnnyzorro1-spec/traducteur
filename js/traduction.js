@@ -15,6 +15,15 @@ window.Traduction = (function () {
     return morceaux;
   }
 
+  // MyMemory mélange des traductions écrites par n'importe qui (souvent fausses pour les phrases courtes)
+  // et sa traduction automatique. On prend la traduction automatique (« MT! ») quand elle existe.
+  function choisirMyMemory(json) {
+    const matches = Array.isArray(json.matches) ? json.matches : [];
+    const auto = matches.find(m => m['created-by'] === 'MT!' && m.translation);
+    if (auto) return auto.translation;
+    return json.responseData.translatedText;
+  }
+
   async function viaMyMemory(texte, de, vers) {
     const morceaux = decouper(texte, LIMITE_MYMEMORY);
     const resultats = [];
@@ -22,6 +31,7 @@ window.Traduction = (function () {
       const url = new URL('https://api.mymemory.translated.net/get');
       url.searchParams.set('q', m);
       url.searchParams.set('langpair', de + '|' + vers);
+      url.searchParams.set('mt', '1'); // inclure la traduction automatique
       if (CONFIG.mymemoryCourriel) url.searchParams.set('de', CONFIG.mymemoryCourriel);
       const rep = await fetch(url);
       if (!rep.ok) throw new Error('Service de traduction indisponible (' + rep.status + ')');
@@ -29,7 +39,7 @@ window.Traduction = (function () {
       if (json.responseStatus !== 200 && json.responseStatus !== '200') {
         throw new Error('Traduction refusée : ' + (json.responseDetails || json.responseStatus));
       }
-      resultats.push(json.responseData.translatedText);
+      resultats.push(choisirMyMemory(json));
     }
     return resultats.join(' ');
   }
@@ -52,5 +62,5 @@ window.Traduction = (function () {
     return CONFIG.service === 'deepl' ? viaDeepL(texte, de, vers) : viaMyMemory(texte, de, vers);
   }
 
-  return { traduire, decouper };
+  return { traduire, decouper, choisirMyMemory };
 })();
