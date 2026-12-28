@@ -37,7 +37,13 @@ window.Reconnaissance = (function () {
     rec.onerror = (ev) => {
       if (ev.error === 'no-speech' || ev.error === 'aborted') return;
       actif = false;
-      surMiseAJour('', 'Erreur micro : ' + ev.error);
+      const messages = {
+        'not-allowed': 'Micro refusé. Dans Chrome : icône à gauche de l\'adresse > Autorisations > Micro > Autoriser. Puis rechargez la page.',
+        'service-not-allowed': 'Reconnaissance vocale bloquée. Ouvrez la page dans Chrome lui-même, pas dans une autre application.',
+        'audio-capture': 'Aucun micro trouvé. Vérifiez que Chrome a le droit d\'utiliser le micro dans les réglages d\'Android.',
+        'network': 'Pas de connexion Internet : la reconnaissance vocale en a besoin.'
+      };
+      surMiseAJour('', messages[ev.error] || ('Erreur micro : ' + ev.error));
     };
 
     return {
