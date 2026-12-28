@@ -17,6 +17,8 @@ window.Traduction = (function () {
 
   // MyMemory mélange des traductions écrites par n'importe qui (souvent fausses pour les phrases courtes)
   // et sa traduction automatique. On prend la traduction automatique (« MT! ») quand elle existe.
+  const normaliser = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+
   function choisirMyMemory(json) {
     const matches = Array.isArray(json.matches) ? json.matches : [];
     const auto = matches.find(m => m['created-by'] === 'MT!' && m.translation);
@@ -31,7 +33,8 @@ window.Traduction = (function () {
       const url = new URL('https://api.mymemory.translated.net/get');
       url.searchParams.set('q', m);
       url.searchParams.set('langpair', de + '|' + vers);
-      url.searchParams.set('mt', '1'); // inclure la traduction automatique
+      url.searchParams.set('mt', '1');          // traduction automatique
+      url.searchParams.set('onlyprivate', '1'); // sans la mémoire publique, souvent fausse ou non traduite
       if (CONFIG.mymemoryCourriel) url.searchParams.set('de', CONFIG.mymemoryCourriel);
       const rep = await fetch(url);
       if (!rep.ok) throw new Error('Service de traduction indisponible (' + rep.status + ')');
@@ -39,7 +42,9 @@ window.Traduction = (function () {
       if (json.responseStatus !== 200 && json.responseStatus !== '200') {
         throw new Error('Traduction refusée : ' + (json.responseDetails || json.responseStatus));
       }
-      resultats.push(choisirMyMemory(json));
+      const t = choisirMyMemory(json);
+      if (normaliser(t) === normaliser(m)) throw new Error('Le service a renvoyé le texte sans le traduire. Réessayez.');
+      resultats.push(t);
     }
     return resultats.join(' ');
   }
