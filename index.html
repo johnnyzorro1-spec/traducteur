@@ -19,12 +19,15 @@
   <main>
     <!-- Mode 1 : l'autre personne parle espagnol, je lis en français -->
     <section class="carte" id="carte-es">
-      <h2>Espagnol → texte français</h2>
+      <h2 id="titre-1">Espagnol → texte français</h2>
+      <label class="choix">Langue de l'autre personne
+        <select id="langue-1"></select>
+      </label>
       <div class="boutons">
         <button id="btn-es" class="gros">🎤 Espagnol</button>
         <button id="btn-es-fin" class="gros secondaire" disabled>✔ Traduire</button>
       </div>
-      <p class="etiquette">Entendu (espagnol)</p>
+      <p class="etiquette" id="etiq-1-entendu">Entendu (espagnol)</p>
       <p id="es-entendu" class="texte petit"></p>
       <p class="etiquette">Traduction (français)</p>
       <p id="es-traduit" class="texte grand"></p>
@@ -32,14 +35,17 @@
 
     <!-- Mode 2 : je parle français, le téléphone dit l'espagnol -->
     <section class="carte" id="carte-fr">
-      <h2>Français → voix espagnole</h2>
+      <h2 id="titre-2">Français → voix espagnole</h2>
+      <label class="choix">Langue de la voix
+        <select id="langue-2"></select>
+      </label>
       <div class="boutons">
         <button id="btn-fr" class="gros">🎤 Français</button>
         <button id="btn-fr-fin" class="gros secondaire" disabled>✔ Traduire et dire</button>
       </div>
       <p class="etiquette">Entendu (français)</p>
       <p id="fr-entendu" class="texte petit"></p>
-      <p class="etiquette">Traduction (espagnol)</p>
+      <p class="etiquette" id="etiq-2-traduit">Traduction (espagnol)</p>
       <p id="fr-traduit" class="texte grand"></p>
       <button id="btn-redire" class="petit-bouton" disabled>🔊 Redire</button>
     </section>

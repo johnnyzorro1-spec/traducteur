@@ -1,30 +1,32 @@
 // Composant « voix » : lit un texte à voix haute avec la synthèse vocale du téléphone.
 window.Voix = (function () {
-  let voixChoisie = null;
-
-  function choisirVoix() {
-    const toutes = speechSynthesis.getVoices();
-    const lang = CONFIG.voixEspagnol.toLowerCase();
-    voixChoisie = toutes.find(v => v.lang.toLowerCase() === lang)
-      || toutes.find(v => v.lang.toLowerCase().startsWith('es'))
-      || null;
-  }
+  let toutes = [];
+  function charger() { toutes = speechSynthesis.getVoices(); }
 
   if ('speechSynthesis' in window) {
-    choisirVoix();
-    speechSynthesis.onvoiceschanged = choisirVoix; // les voix arrivent parfois après le chargement
+    charger();
+    speechSynthesis.onvoiceschanged = charger; // les voix arrivent parfois après le chargement
+  }
+
+  // Cherche la voix exacte (es-US), sinon une voix de la même langue (es-…).
+  function trouver(langue) {
+    const l = langue.toLowerCase().replace('_', '-');
+    const base = l.split('-')[0];
+    const norm = (v) => v.lang.toLowerCase().replace('_', '-');
+    return toutes.find(v => norm(v) === l) || toutes.find(v => norm(v).split('-')[0] === base) || null;
   }
 
   function disponible() { return 'speechSynthesis' in window; }
-  function aVoixEspagnole() { return !!voixChoisie; }
+  function aVoix(langue) { return !!trouver(langue); }
 
-  function dire(texte) {
+  function dire(texte, langue) {
     return new Promise((res, rej) => {
       if (!disponible()) return rej(new Error('Synthèse vocale non disponible.'));
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(texte);
-      u.lang = CONFIG.voixEspagnol;
-      if (voixChoisie) u.voice = voixChoisie;
+      u.lang = langue;
+      const v = trouver(langue);
+      if (v) u.voice = v;
       u.rate = CONFIG.vitesseVoix;
       u.onend = () => res();
       u.onerror = (e) => rej(new Error('Erreur de voix : ' + e.error));
@@ -32,5 +34,5 @@ window.Voix = (function () {
     });
   }
 
-  return { disponible, aVoixEspagnole, dire };
+  return { disponible, aVoix, dire };
 })();

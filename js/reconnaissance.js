@@ -47,7 +47,7 @@ window.Reconnaissance = (function () {
     };
 
     return {
-      demarrer() { final = ''; provisoire = ''; actif = true; rec.start(); },
+      demarrer(langueChoisie) { if (langueChoisie) rec.lang = langueChoisie; final = ''; provisoire = ''; actif = true; rec.start(); },
       arreter() {
         return new Promise((res) => { actif = false; resoudreFin = res; rec.stop(); });
       }

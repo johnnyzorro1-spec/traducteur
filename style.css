@@ -18,3 +18,5 @@ button:disabled { opacity: .4; }
 .texte.grand { font-size: 1.5rem; font-weight: 600; }
 footer { margin: 12px; padding: 10px; background: #fff3cd; border-radius: 8px; font-size: .9rem; }
 @keyframes pulse { 50% { opacity: .7; } }
+.choix { display: block; margin: 0 0 10px; font-size: .85rem; color: #555; }
+.choix select { display: block; width: 100%; margin-top: 4px; padding: 10px; font-size: 1.05rem; border: 1px solid #1f4e79; border-radius: 8px; background: #fff; color: #1b1b1b; }

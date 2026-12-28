@@ -1,6 +1,6 @@
 // Service worker minimal : garde l'interface en cache pour qu'elle s'ouvre vite.
 // La reconnaissance vocale et la traduction demandent quand même Internet.
-const CACHE = 'traducteur-v2';
+const CACHE = 'traducteur-v3';
 const FICHIERS = ['./', './index.html', './style.css', './manifest.webmanifest', './icones/icone.svg', './icones/icone-192.png', './icones/icone-512.png',
   './js/config.js', './js/reconnaissance.js', './js/traduction.js', './js/voix.js', './js/app.js'];
 
