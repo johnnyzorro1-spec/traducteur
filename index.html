@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f4e79">
+  <title>Traducteur ES ⇄ FR</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/icone-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Traducteur ES ⇄ FR</h1>
+    <p id="etat" role="status">Prêt</p>
+  </header>
+
+  <main>
+    <!-- Mode 1 : l'autre personne parle espagnol, je lis en français -->
+    <section class="carte" id="carte-es">
+      <h2>Espagnol → texte français</h2>
+      <div class="boutons">
+        <button id="btn-es" class="gros">🎤 Espagnol</button>
+        <button id="btn-es-fin" class="gros secondaire" disabled>✔ Traduire</button>
+      </div>
+      <p class="etiquette">Entendu (espagnol)</p>
+      <p id="es-entendu" class="texte petit"></p>
+      <p class="etiquette">Traduction (français)</p>
+      <p id="es-traduit" class="texte grand"></p>
+    </section>
+
+    <!-- Mode 2 : je parle français, le téléphone dit l'espagnol -->
+    <section class="carte" id="carte-fr">
+      <h2>Français → voix espagnole</h2>
+      <div class="boutons">
+        <button id="btn-fr" class="gros">🎤 Français</button>
+        <button id="btn-fr-fin" class="gros secondaire" disabled>✔ Traduire et dire</button>
+      </div>
+      <p class="etiquette">Entendu (français)</p>
+      <p id="fr-entendu" class="texte petit"></p>
+      <p class="etiquette">Traduction (espagnol)</p>
+      <p id="fr-traduit" class="texte grand"></p>
+      <button id="btn-redire" class="petit-bouton" disabled>🔊 Redire</button>
+    </section>
+  </main>
+
+  <footer id="avertissement" hidden></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/reconnaissance.js"></script>
+  <script src="js/traduction.js"></script>
+  <script src="js/voix.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

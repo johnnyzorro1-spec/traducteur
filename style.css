@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f2f5f9; color: #1b1b1b; }
+header { background: #1f4e79; color: #fff; padding: 12px 16px; }
+header h1 { margin: 0; font-size: 1.3rem; }
+#etat { margin: 4px 0 0; font-size: .95rem; opacity: .9; }
+main { padding: 12px; display: grid; gap: 12px; }
+.carte { background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.carte h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gros { font-size: 1.15rem; padding: 18px 8px; border: none; border-radius: 10px; background: #1f4e79; color: #fff; }
+.gros.secondaire { background: #2e7d32; }
+.gros.ecoute { background: #c62828; animation: pulse 1.2s infinite; }
+button:disabled { opacity: .4; }
+.petit-bouton { margin-top: 8px; padding: 10px 14px; border-radius: 8px; border: 1px solid #1f4e79; background: #fff; color: #1f4e79; font-size: 1rem; }
+.etiquette { margin: 12px 0 2px; font-size: .8rem; color: #666; text-transform: uppercase; }
+.texte { margin: 0; min-height: 1.4em; white-space: pre-wrap; }
+.texte.petit { color: #555; }
+.texte.grand { font-size: 1.5rem; font-weight: 600; }
+footer { margin: 12px; padding: 10px; background: #fff3cd; border-radius: 8px; font-size: .9rem; }
+@keyframes pulse { 50% { opacity: .7; } }
